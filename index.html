@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>WiFi Business</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:#fff}
+.container{width:360px;margin:50px auto;background:#1e293b;padding:20px;border-radius:10px}
+input,select{width:100%;padding:10px;margin:5px 0}
+button{width:100%;padding:10px;background:#22c55e;color:#fff;border:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>WiFi Business</h2>
+
+<input id="name" placeholder="Nom">
+<input id="phone" placeholder="Téléphone">
+<input id="password" type="password" placeholder="Mot de passe">
+
+<button onclick="register()">S'inscrire</button>
+
+<hr>
+
+<select id="plan">
+<option value="1h">1h - 1000 GNF</option>
+<option value="3h">3h - 2000 GNF</option>
+<option value="24h">24h - 5000 GNF</option>
+</select>
+
+<button onclick="buy()">Acheter ticket</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function register(){
+fetch("register.php",{method:"POST",
+headers:{"Content-Type":"application/x-www-form-urlencoded"},
+body:`name=${name.value}&phone=${phone.value}&password=${password.value}`
+}).then(r=>r.text()).then(d=>alert(d));
+}
+
+function buy(){
+fetch("buy.php",{method:"POST",
+headers:{"Content-Type":"application/x-www-form-urlencoded"},
+body:`duration=${plan.value}&price=1000&phone=${phone.value}`
+}).then(r=>r.text()).then(code=>{
+document.getElementById("result").innerHTML="Code: "+code;
+});
+}
+</script>
+
+</body>
+</html>
